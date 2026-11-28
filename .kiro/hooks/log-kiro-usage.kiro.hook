@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Keep the Kiro usage log current",
+  "description": "When a task in the spec is checked off, append a dated entry to docs/KIRO_USAGE.md for the hackathon write-up.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/specs/**/tasks.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The task list changed. For any task newly marked complete, append a short dated entry to docs/KIRO_USAGE.md under the right heading (Specs, Steering, Hooks, MCP, Property-based testing, Agent chat/vibe coding): what Kiro did, what I corrected, and anything notable. Keep each entry to 2-3 lines. Do not rewrite earlier entries."
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+.env*
+!.env.example
+*.log
+.DS_Store
+# NOTE: never ignore /.kiro — it is required for the hackathon submission

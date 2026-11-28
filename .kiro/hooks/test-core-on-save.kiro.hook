@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run related tests when core logic changes",
+  "description": "When a file under src/core or src/generators is saved, run its unit and property-based tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/core/**/*.ts", "src/generators/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A core or generator file was edited. Run the matching tests under /tests (mirror path, both *.test.ts and *.pbt.test.ts) with vitest. If a property-based test fails, report the shrunk counterexample from fast-check and propose the smallest fix that respects .kiro/steering/integration-standards.md."
+  }
+}

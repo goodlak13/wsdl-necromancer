@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Regenerate golden outputs when a WSDL fixture changes",
+  "description": "When any fixture WSDL is added or edited, regenerate the golden OpenAPI, MCP tool and Apigee outputs and run the test suite.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["fixtures/wsdl/**/*.wsdl", "fixtures/wsdl/**/*.xsd"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A WSDL fixture changed. Run `npm run gen:fixtures` to regenerate fixtures/golden for that fixture, then run `npm test`. Summarise what changed in the generated OpenAPI, MCP tools and Apigee bundle. If a change looks unintended (for example, a field disappeared), stop and explain instead of accepting the new golden files."
+  }
+}

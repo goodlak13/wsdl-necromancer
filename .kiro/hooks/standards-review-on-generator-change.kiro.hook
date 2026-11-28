@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Review generators against integration standards",
+  "description": "When a generator changes, check its output against the naming, type-mapping and fault-mapping rules.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/generators/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited generator against .kiro/steering/integration-standards.md: naming conventions (MCP tool names, OpenAPI paths/operationIds, Apigee proxy and policy prefixes), XSD to JSON Schema type mapping, and the SOAP fault to HTTP/MCP error mapping. List any violations with file and line, and suggest fixes. Do not change files unless a violation is found."
+  }
+}
