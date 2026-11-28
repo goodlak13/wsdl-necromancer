@@ -24,7 +24,7 @@ flowchart LR
 ## Key decisions
 | Decision | Choice | Why |
 |---|---|---|
-| State | None; re-parse the WSDL per request, with an in-memory LRU cache (TTL 10 min) keyed by the URL's SHA-256 | Works on Vercel serverless; no database to secure |
+| State | None; re-parse the WSDL per request, with an in-memory LRU cache (TTL 10 min) keyed by the URL's SHA-256. On Vercel, the cache is per-instance (no shared memory); cache hits only occur within a warm instance. This is acceptable — correctness does not depend on cache hits. | Works on Vercel serverless; no database to secure |
 | Hosted MCP identity | `/api/mcp?wsdl=<encoded url>` | Shareable, stateless, easy to paste into Kiro |
 | Schema model | The IR uses a JSON-Schema-like `SchemaNode` that also keeps XML facts (namespace, element vs attribute, order) | One model drives both the JSON Schema output and XML (de)serialisation |
 | XML library | fast-xml-parser with `preserveOrder` for envelopes | Order matters in `xsd:sequence` |
@@ -69,6 +69,7 @@ type SchemaNode =
 - Resolves messages → parts → elements → types.
 - Builds a symbol table of named complex/simple types, then resolves them recursively with cycle detection (a recursive type becomes `unsupported: "recursive type"` after a depth of 8).
 - Throws `WsdlParseError` (typed `code` + `message`) for fatal problems only.
+- When a generator encounters a `SchemaNode` with `kind: 'unsupported'`, it emits `{}` and adds `x-necromancer-unsupported: "<reason>"` as a sibling key (JSON Schema) or extension field (OpenAPI), matching the type mapping table in integration-standards.md.
 
 ### `src/core/codec`
 - `jsonToXml(schema, value, ns)` walks the schema (not the value), so element order follows `xsd:sequence`; escapes text; omits optional absent fields; writes `xsi:nil="true"` for null when nullable.
@@ -81,6 +82,7 @@ type SchemaNode =
 ### `src/generators/mcp-tools.ts` and `src/runtime/mcp-server.ts`
 - `toMcpTools(ir)` → `[{ name, description, inputSchema }]`.
 - `createServer(ir)` registers each tool; the handler calls `soapClient.invoke(ir, op, args)` and returns `{ content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], structuredContent: result }`, or an error result on fault.
+- On fault, the handler returns `{ isError: true, content: [{ type: 'text', text: JSON.stringify(faultPayload) }] }` with no `structuredContent` field. `faultPayload` follows the error body format in integration-standards.md: `{ "error": { "code": "SOAP_FAULT", "faultCode": "...", "faultString": "...", "detail": "..." } }`.
 
 ### `src/generators/openapi.ts`
 - `toOpenApi(ir)` → an object; serialised with stable key ordering to YAML and JSON.
@@ -105,6 +107,7 @@ apiproxy/
 ### UI (`app/page.tsx`)
 - States: idle → summoning (candle-flicker loader) → risen (tabs) → error (a "the spirits are silent" message plus the technical detail).
 - Tabs: **MCP** (copy config for Kiro/Claude, tool list), **OpenAPI** (syntax-highlighted, download), **Apigee** (file tree preview, download zip), **Try it** (auto-generated form).
+- The `summon` route returns `{ ir, openapi, mcpTools, mcpConfig }`. The Apigee zip is not included; the Apigee tab triggers a separate `POST /api/apigee` on first open (lazy load) or on download click.
 - Samples: CountryInfoService, Calculator, NumberConversion (public services; also bundled as fixtures).
 
 ## Error handling
@@ -116,6 +119,6 @@ See `.kiro/steering/testing.md`. Property tests 1–6 map to Requirements 2.4, 3
 ## Risks
 | Risk | Mitigation |
 |---|---|
-| Public demo SOAP services go down during judging | Bundle fixture WSDLs, and include a tiny mock SOAP responder (`/api/mock-soap`) used as a fallback "Haunted Calculator" service |
+| Public demo SOAP services go down during judging | Bundle fixture WSDLs, and include a tiny mock SOAP responder (`/api/mock-soap`) used as a fallback "Haunted Calculator" service. The Haunted Calculator exposes two operations: `Add(a, b)` and `Subtract(a, b)`, both returning an integer. Its WSDL is bundled at `fixtures/wsdl/haunted-calculator.wsdl` and is the target endpoint when the Calculator sample is selected. |
 | Vercel function time limits | 10 s backend timeout; keep cold-start small |
 | Complex real-world WSDLs | Graceful `unsupported` nodes and a clear scope statement in the README |

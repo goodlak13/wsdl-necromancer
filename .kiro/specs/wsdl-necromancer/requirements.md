@@ -12,7 +12,7 @@ Scope for the hackathon: SOAP 1.1 and 1.2, document/literal (wrapped and bare) b
 
 #### Acceptance Criteria
 1. WHEN the user submits a WSDL URL THEN the system SHALL fetch it with a 10-second timeout and a 2 MB size cap.
-2. WHEN the user pastes WSDL text THEN the system SHALL parse it without any network fetch, except for a single level of XSD imports referenced by absolute URL.
+2. WHEN the user pastes WSDL text THEN the system SHALL parse it without any network fetch, except for a single level of XSD imports referenced by absolute URL *(stretch goal — may be absent in the initial release; inline schemas are always supported)*.
 3. IF the URL resolves to a private, loopback or link-local address, or uses a scheme other than http/https, THEN the system SHALL reject the request with a clear error message.
 4. WHEN the user chooses a built-in sample THEN the system SHALL load it from the bundled fixtures.
 5. IF the document is not a valid WSDL 1.1 THEN the system SHALL show a human-readable error naming the problem (for example, "No wsdl:service element found").

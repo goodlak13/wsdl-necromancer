@@ -37,6 +37,7 @@ These are the conventions an experienced enterprise integration team would expec
 | SOAP 1.1 `Server` / SOAP 1.2 `Receiver` | 502 | `isError: true` |
 | Timeout calling backend | 504 | `isError: true` |
 | Non-SOAP / unparseable response | 502 | `isError: true` |
+| Any other / unknown fault code | 502 | `isError: true` |
 
 The error body always looks like:
 ```json
