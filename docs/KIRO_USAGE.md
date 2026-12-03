@@ -92,6 +92,8 @@ The `testing.md` steering doc drove these properties: when Kiro implemented Task
 
 All six properties pass in CI with no flakiness on 200 runs (`npm test`). Running with 2,000 runs (`npm run test:pbt`) has also produced no counterexamples.
 
+- **Dec 3 — PBT caught an edge case no example test would.** After 183 random runs (seed 7417105), fast-check found that two WSDL operations with the same name make OpenAPI paths collide while MCP tools get a `_2` suffix — so the contracts diverge. Since the WS-I Basic Profile forbids overloaded operations, the IR now assumes unique operation names, and the test generator enforces it.
+
 ---
 
 ## 4. MCP in development

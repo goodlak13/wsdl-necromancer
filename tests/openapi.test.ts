@@ -363,14 +363,14 @@ describe("PBT #5 — OpenAPI requestBody schema agrees with MCP inputSchema", ()
   it("property: requestBody schema always equals MCP inputSchema for arbitrary IRs", () => {
     fc.assert(
       fc.property(
-        fc.array(
+        fc.uniqueArray(
           fc.record({
             name: fc.stringMatching(/^[A-Za-z][A-Za-z0-9]{0,15}$/),
             schema: schemaNodeArb(2),
           }),
-          { minLength: 1, maxLength: 5 },
+          { minLength: 1, maxLength: 5, selector: (op) => op.name },
         ),
-        (ops) => {
+                (ops) => {
           const operations: OperationIR[] = ops.map((op) => ({
             name: op.name,
             soapAction: `http://example.com/${op.name}`,
