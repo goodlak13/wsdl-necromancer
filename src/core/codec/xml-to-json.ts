@@ -31,6 +31,7 @@ import type { SchemaNode } from "@/core/ir/types";
 function makeParser(): XMLParser {
   return new XMLParser({
     ignoreAttributes: false,
+    removeNSPrefix: true, // SOAP responses use prefixed tags like <m:CapitalCityResult>
     attributeNamePrefix: "@_",
     // Parse attribute and text values as strings; we coerce types ourselves.
     parseAttributeValue: false,
@@ -47,7 +48,7 @@ function makeParser(): XMLParser {
 // Helpers
 // ---------------------------------------------------------------------------
 
-const XSI_NIL = "@_xsi:nil";
+const XSI_NIL = "@_nil"; // removeNSPrefix turns xsi:nil into nil
 const XSI_NIL_ALT = "@_nil"; // some parsers flatten the prefix
 
 function isNil(node: Record<string, unknown>): boolean {
@@ -151,12 +152,14 @@ function deserialise(schema: SchemaNode, node: unknown): unknown {
   if (schema.kind === "object") {
     if (node === undefined || node === null) return null;
 
-    if (typeof node !== "object" || Array.isArray(node)) {
+    // An empty element (<Foo/>) parses as "" once xmlns attributes are stripped — treat it as an empty object.
+    const objNode: unknown = node === "" ? {} : node;
+    if (typeof objNode !== "object" || objNode === null || Array.isArray(objNode)) {
       return null;
     }
 
-    const o = node as Record<string, unknown>;
-
+    const o = objNode as Record<string, unknown>;
+    
     // Handle xsi:nil at the object level.
     if (isNil(o)) return null;
 
