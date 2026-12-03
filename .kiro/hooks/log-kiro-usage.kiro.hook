@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Keep the Kiro usage log current",
   "description": "When a task in the spec is checked off, append a dated entry to docs/KIRO_USAGE.md for the hackathon write-up.",
   "version": "1",

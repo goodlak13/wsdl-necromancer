@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://necromancer.dev/haunted-calculator"
+  xmlns:s="http://www.w3.org/2001/XMLSchema"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  targetNamespace="http://necromancer.dev/haunted-calculator"
+  name="HauntedCalculator">
+
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://necromancer.dev/haunted-calculator">
+
+      <s:element name="Add">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:integer" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB" type="s:integer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddResult" type="s:integer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+
+      <s:element name="Subtract">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:integer" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB" type="s:integer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubtractResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubtractResult" type="s:integer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+
+    </s:schema>
+  </wsdl:types>
+
+  <!-- Messages -->
+  <wsdl:message name="AddSoapIn">
+    <wsdl:part name="parameters" element="tns:Add" />
+  </wsdl:message>
+  <wsdl:message name="AddSoapOut">
+    <wsdl:part name="parameters" element="tns:AddResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubtractSoapIn">
+    <wsdl:part name="parameters" element="tns:Subtract" />
+  </wsdl:message>
+  <wsdl:message name="SubtractSoapOut">
+    <wsdl:part name="parameters" element="tns:SubtractResponse" />
+  </wsdl:message>
+
+  <!-- Port type -->
+  <wsdl:portType name="HauntedCalculatorSoap">
+    <wsdl:operation name="Add">
+      <wsdl:documentation>Adds two integers. The spirits demand a sacrifice of two numbers.</wsdl:documentation>
+      <wsdl:input message="tns:AddSoapIn" />
+      <wsdl:output message="tns:AddSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Subtract">
+      <wsdl:documentation>Subtracts intB from intA. The ghost takes what it is owed.</wsdl:documentation>
+      <wsdl:input message="tns:SubtractSoapIn" />
+      <wsdl:output message="tns:SubtractSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- SOAP 1.1 binding -->
+  <wsdl:binding name="HauntedCalculatorSoap" type="tns:HauntedCalculatorSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Add">
+      <soap:operation soapAction="http://necromancer.dev/haunted-calculator/Add" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Subtract">
+      <soap:operation soapAction="http://necromancer.dev/haunted-calculator/Subtract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- Service -->
+  <wsdl:service name="HauntedCalculator">
+    <wsdl:port name="HauntedCalculatorSoap" binding="tns:HauntedCalculatorSoap">
+      <soap:address location="http://localhost:3000/api/mock-soap" />
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

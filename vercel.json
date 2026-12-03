@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "app/api/summon/route.ts": { "maxDuration": 30 },
+    "app/api/invoke/route.ts": { "maxDuration": 30 },
+    "app/api/mcp/route.ts": { "maxDuration": 30 },
+    "app/api/apigee/route.ts": { "maxDuration": 30 }
+  }
+}

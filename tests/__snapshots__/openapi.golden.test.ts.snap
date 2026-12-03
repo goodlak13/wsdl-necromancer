@@ -1,0 +1,3135 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden snapshot — Calculator.wsdl > JSON output matches snapshot 1`] = `
+"{
+  "components": {
+    "responses": {
+      "BadGateway": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend error or fault"
+      },
+      "BadRequest": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "Bad request"
+      },
+      "GatewayTimeout": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend timed out"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "Calculator",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/Add": {
+      "post": {
+        "operationId": "Add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "intA": {
+                    "format": "int32",
+                    "type": "integer"
+                  },
+                  "intB": {
+                    "format": "int32",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "intA",
+                  "intB"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "AddResult": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "AddResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "Adds two integers. This is a test WebService. ©DNE Online"
+      }
+    },
+    "/Divide": {
+      "post": {
+        "operationId": "Divide",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "intA": {
+                    "format": "int32",
+                    "type": "integer"
+                  },
+                  "intB": {
+                    "format": "int32",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "intA",
+                  "intB"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "DivideResult": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "DivideResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "Divide"
+      }
+    },
+    "/Multiply": {
+      "post": {
+        "operationId": "Multiply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "intA": {
+                    "format": "int32",
+                    "type": "integer"
+                  },
+                  "intB": {
+                    "format": "int32",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "intA",
+                  "intB"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "MultiplyResult": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "MultiplyResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "Multiply"
+      }
+    },
+    "/Subtract": {
+      "post": {
+        "operationId": "Subtract",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "intA": {
+                    "format": "int32",
+                    "type": "integer"
+                  },
+                  "intB": {
+                    "format": "int32",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "intA",
+                  "intB"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "SubtractResult": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "SubtractResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "Subtract"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://www.dneonline.com/calculator.asmx"
+    }
+  ]
+}"
+`;
+
+exports[`golden snapshot — Calculator.wsdl > YAML output matches snapshot 1`] = `
+"components:
+  responses:
+    BadGateway:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend error or fault
+    BadRequest:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Bad request
+    GatewayTimeout:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend timed out
+  schemas:
+    Error:
+      properties:
+        error:
+          properties:
+            code:
+              type: string
+            detail:
+              type: string
+            message:
+              type: string
+          required:
+            - code
+            - message
+          type: object
+      required:
+        - error
+      type: object
+info:
+  description: ""
+  title: Calculator
+  version: 1.0.0
+openapi: 3.1.0
+paths:
+  /Add:
+    post:
+      operationId: Add
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                intA:
+                  format: int32
+                  type: integer
+                intB:
+                  format: int32
+                  type: integer
+              required:
+                - intA
+                - intB
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  AddResult:
+                    format: int32
+                    type: integer
+                required:
+                  - AddResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: Adds two integers. This is a test WebService. ©DNE Online
+  /Divide:
+    post:
+      operationId: Divide
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                intA:
+                  format: int32
+                  type: integer
+                intB:
+                  format: int32
+                  type: integer
+              required:
+                - intA
+                - intB
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  DivideResult:
+                    format: int32
+                    type: integer
+                required:
+                  - DivideResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: Divide
+  /Multiply:
+    post:
+      operationId: Multiply
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                intA:
+                  format: int32
+                  type: integer
+                intB:
+                  format: int32
+                  type: integer
+              required:
+                - intA
+                - intB
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  MultiplyResult:
+                    format: int32
+                    type: integer
+                required:
+                  - MultiplyResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: Multiply
+  /Subtract:
+    post:
+      operationId: Subtract
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                intA:
+                  format: int32
+                  type: integer
+                intB:
+                  format: int32
+                  type: integer
+              required:
+                - intA
+                - intB
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  SubtractResult:
+                    format: int32
+                    type: integer
+                required:
+                  - SubtractResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: Subtract
+servers:
+  - url: http://www.dneonline.com/calculator.asmx
+"
+`;
+
+exports[`golden snapshot — CountryInfoService.wsdl > JSON output matches snapshot 1`] = `
+"{
+  "components": {
+    "responses": {
+      "BadGateway": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend error or fault"
+      },
+      "BadRequest": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "Bad request"
+      },
+      "GatewayTimeout": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend timed out"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "CountryInfoService",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/CapitalCity": {
+      "post": {
+        "operationId": "CapitalCity",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CapitalCityResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CapitalCityResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CapitalCity"
+      }
+    },
+    "/CountriesUsingCurrency": {
+      "post": {
+        "operationId": "CountriesUsingCurrency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sISOCurrencyCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sISOCurrencyCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountriesUsingCurrencyResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "CountriesUsingCurrencyResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountriesUsingCurrency"
+      }
+    },
+    "/CountryCurrency": {
+      "post": {
+        "operationId": "CountryCurrency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountryCurrencyResult": {
+                      "properties": {
+                        "sISOCode": {
+                          "type": "string"
+                        },
+                        "sName": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "sISOCode",
+                        "sName"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "CountryCurrencyResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountryCurrency"
+      }
+    },
+    "/CountryFlag": {
+      "post": {
+        "operationId": "CountryFlag",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountryFlagResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CountryFlagResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountryFlag"
+      }
+    },
+    "/CountryISOCode": {
+      "post": {
+        "operationId": "CountryISOCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountryISOCodeResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CountryISOCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountryISOCode"
+      }
+    },
+    "/CountryIntPhoneCode": {
+      "post": {
+        "operationId": "CountryIntPhoneCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountryIntPhoneCodeResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CountryIntPhoneCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountryIntPhoneCode"
+      }
+    },
+    "/CountryName": {
+      "post": {
+        "operationId": "CountryName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CountryNameResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CountryNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CountryName"
+      }
+    },
+    "/CurrencyName": {
+      "post": {
+        "operationId": "CurrencyName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCurrencyISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCurrencyISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "CurrencyNameResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "CurrencyNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "CurrencyName"
+      }
+    },
+    "/FullCountryInfo": {
+      "post": {
+        "operationId": "FullCountryInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sCountryISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sCountryISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "FullCountryInfoResult": {
+                      "properties": {
+                        "Languages": {
+                          "items": {
+                            "nullable": true,
+                            "properties": {
+                              "sISOCode": {
+                                "type": "string"
+                              },
+                              "sName": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "sISOCode",
+                              "sName"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "sCapitalCity": {
+                          "type": "string"
+                        },
+                        "sContinentCode": {
+                          "type": "string"
+                        },
+                        "sCountryFlag": {
+                          "type": "string"
+                        },
+                        "sCurrencyISOCode": {
+                          "type": "string"
+                        },
+                        "sISOCode": {
+                          "type": "string"
+                        },
+                        "sName": {
+                          "type": "string"
+                        },
+                        "sPhoneCode": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "sISOCode",
+                        "sName",
+                        "sCapitalCity",
+                        "sPhoneCode",
+                        "sContinentCode",
+                        "sCurrencyISOCode",
+                        "sCountryFlag",
+                        "Languages"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "FullCountryInfoResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "FullCountryInfo"
+      }
+    },
+    "/FullCountryInfoAllCountries": {
+      "post": {
+        "operationId": "FullCountryInfoAllCountries",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "FullCountryInfoAllCountriesResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "Languages": {
+                            "items": {
+                              "x-necromancer-unsupported": "max resolution depth exceeded"
+                            },
+                            "type": "array"
+                          },
+                          "sCapitalCity": {
+                            "type": "string"
+                          },
+                          "sContinentCode": {
+                            "type": "string"
+                          },
+                          "sCountryFlag": {
+                            "type": "string"
+                          },
+                          "sCurrencyISOCode": {
+                            "type": "string"
+                          },
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          },
+                          "sPhoneCode": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName",
+                          "sCapitalCity",
+                          "sPhoneCode",
+                          "sContinentCode",
+                          "sCurrencyISOCode",
+                          "sCountryFlag",
+                          "Languages"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "FullCountryInfoAllCountriesResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "FullCountryInfoAllCountries"
+      }
+    },
+    "/LanguageISOCode": {
+      "post": {
+        "operationId": "LanguageISOCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sLanguageName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sLanguageName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "LanguageISOCodeResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "LanguageISOCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "LanguageISOCode"
+      }
+    },
+    "/LanguageName": {
+      "post": {
+        "operationId": "LanguageName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sISOCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sISOCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "LanguageNameResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "LanguageNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "LanguageName"
+      }
+    },
+    "/ListOfContinentsByCode": {
+      "post": {
+        "operationId": "ListOfContinentsByCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfContinentsByCodeResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfContinentsByCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfContinentsByCode"
+      }
+    },
+    "/ListOfContinentsByName": {
+      "post": {
+        "operationId": "ListOfContinentsByName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfContinentsByNameResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfContinentsByNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfContinentsByName"
+      }
+    },
+    "/ListOfCountryNamesByCode": {
+      "post": {
+        "operationId": "ListOfCountryNamesByCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfCountryNamesByCodeResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfCountryNamesByCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfCountryNamesByCode"
+      }
+    },
+    "/ListOfCountryNamesByName": {
+      "post": {
+        "operationId": "ListOfCountryNamesByName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfCountryNamesByNameResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfCountryNamesByNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfCountryNamesByName"
+      }
+    },
+    "/ListOfCountryNamesGroupedByContinent": {
+      "post": {
+        "operationId": "ListOfCountryNamesGroupedByContinent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfCountryNamesGroupedByContinentResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "Continent": {
+                            "properties": {
+                              "sCode": {
+                                "type": "string"
+                              },
+                              "sName": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "sCode",
+                              "sName"
+                            ],
+                            "type": "object"
+                          },
+                          "CountryCodeAndNames": {
+                            "items": {
+                              "x-necromancer-unsupported": "max resolution depth exceeded"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "Continent",
+                          "CountryCodeAndNames"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfCountryNamesGroupedByContinentResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfCountryNamesGroupedByContinent"
+      }
+    },
+    "/ListOfCurrenciesByCode": {
+      "post": {
+        "operationId": "ListOfCurrenciesByCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfCurrenciesByCodeResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfCurrenciesByCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfCurrenciesByCode"
+      }
+    },
+    "/ListOfCurrenciesByName": {
+      "post": {
+        "operationId": "ListOfCurrenciesByName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfCurrenciesByNameResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfCurrenciesByNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfCurrenciesByName"
+      }
+    },
+    "/ListOfLanguagesByCode": {
+      "post": {
+        "operationId": "ListOfLanguagesByCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfLanguagesByCodeResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfLanguagesByCodeResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfLanguagesByCode"
+      }
+    },
+    "/ListOfLanguagesByName": {
+      "post": {
+        "operationId": "ListOfLanguagesByName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ListOfLanguagesByNameResult": {
+                      "items": {
+                        "nullable": true,
+                        "properties": {
+                          "sISOCode": {
+                            "type": "string"
+                          },
+                          "sName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sISOCode",
+                          "sName"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ListOfLanguagesByNameResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "ListOfLanguagesByName"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso"
+    }
+  ]
+}"
+`;
+
+exports[`golden snapshot — CountryInfoService.wsdl > YAML output matches snapshot 1`] = `
+"components:
+  responses:
+    BadGateway:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend error or fault
+    BadRequest:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Bad request
+    GatewayTimeout:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend timed out
+  schemas:
+    Error:
+      properties:
+        error:
+          properties:
+            code:
+              type: string
+            detail:
+              type: string
+            message:
+              type: string
+          required:
+            - code
+            - message
+          type: object
+      required:
+        - error
+      type: object
+info:
+  description: ""
+  title: CountryInfoService
+  version: 1.0.0
+openapi: 3.1.0
+paths:
+  /CapitalCity:
+    post:
+      operationId: CapitalCity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CapitalCityResult:
+                    type: string
+                required:
+                  - CapitalCityResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CapitalCity
+  /CountriesUsingCurrency:
+    post:
+      operationId: CountriesUsingCurrency
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sISOCurrencyCode:
+                  type: string
+              required:
+                - sISOCurrencyCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountriesUsingCurrencyResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - CountriesUsingCurrencyResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountriesUsingCurrency
+  /CountryCurrency:
+    post:
+      operationId: CountryCurrency
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountryCurrencyResult:
+                    properties:
+                      sISOCode:
+                        type: string
+                      sName:
+                        type: string
+                    required:
+                      - sISOCode
+                      - sName
+                    type: object
+                required:
+                  - CountryCurrencyResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountryCurrency
+  /CountryFlag:
+    post:
+      operationId: CountryFlag
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountryFlagResult:
+                    type: string
+                required:
+                  - CountryFlagResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountryFlag
+  /CountryISOCode:
+    post:
+      operationId: CountryISOCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryName:
+                  type: string
+              required:
+                - sCountryName
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountryISOCodeResult:
+                    type: string
+                required:
+                  - CountryISOCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountryISOCode
+  /CountryIntPhoneCode:
+    post:
+      operationId: CountryIntPhoneCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountryIntPhoneCodeResult:
+                    type: string
+                required:
+                  - CountryIntPhoneCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountryIntPhoneCode
+  /CountryName:
+    post:
+      operationId: CountryName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CountryNameResult:
+                    type: string
+                required:
+                  - CountryNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CountryName
+  /CurrencyName:
+    post:
+      operationId: CurrencyName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCurrencyISOCode:
+                  type: string
+              required:
+                - sCurrencyISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  CurrencyNameResult:
+                    type: string
+                required:
+                  - CurrencyNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: CurrencyName
+  /FullCountryInfo:
+    post:
+      operationId: FullCountryInfo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sCountryISOCode:
+                  type: string
+              required:
+                - sCountryISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  FullCountryInfoResult:
+                    properties:
+                      Languages:
+                        items:
+                          nullable: true
+                          properties:
+                            sISOCode:
+                              type: string
+                            sName:
+                              type: string
+                          required:
+                            - sISOCode
+                            - sName
+                          type: object
+                        type: array
+                      sCapitalCity:
+                        type: string
+                      sContinentCode:
+                        type: string
+                      sCountryFlag:
+                        type: string
+                      sCurrencyISOCode:
+                        type: string
+                      sISOCode:
+                        type: string
+                      sName:
+                        type: string
+                      sPhoneCode:
+                        type: string
+                    required:
+                      - sISOCode
+                      - sName
+                      - sCapitalCity
+                      - sPhoneCode
+                      - sContinentCode
+                      - sCurrencyISOCode
+                      - sCountryFlag
+                      - Languages
+                    type: object
+                required:
+                  - FullCountryInfoResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: FullCountryInfo
+  /FullCountryInfoAllCountries:
+    post:
+      operationId: FullCountryInfoAllCountries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  FullCountryInfoAllCountriesResult:
+                    items:
+                      nullable: true
+                      properties:
+                        Languages:
+                          items:
+                            x-necromancer-unsupported: max resolution depth exceeded
+                          type: array
+                        sCapitalCity:
+                          type: string
+                        sContinentCode:
+                          type: string
+                        sCountryFlag:
+                          type: string
+                        sCurrencyISOCode:
+                          type: string
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                        sPhoneCode:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                        - sCapitalCity
+                        - sPhoneCode
+                        - sContinentCode
+                        - sCurrencyISOCode
+                        - sCountryFlag
+                        - Languages
+                      type: object
+                    type: array
+                required:
+                  - FullCountryInfoAllCountriesResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: FullCountryInfoAllCountries
+  /LanguageISOCode:
+    post:
+      operationId: LanguageISOCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sLanguageName:
+                  type: string
+              required:
+                - sLanguageName
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  LanguageISOCodeResult:
+                    type: string
+                required:
+                  - LanguageISOCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: LanguageISOCode
+  /LanguageName:
+    post:
+      operationId: LanguageName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                sISOCode:
+                  type: string
+              required:
+                - sISOCode
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  LanguageNameResult:
+                    type: string
+                required:
+                  - LanguageNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: LanguageName
+  /ListOfContinentsByCode:
+    post:
+      operationId: ListOfContinentsByCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfContinentsByCodeResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfContinentsByCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfContinentsByCode
+  /ListOfContinentsByName:
+    post:
+      operationId: ListOfContinentsByName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfContinentsByNameResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfContinentsByNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfContinentsByName
+  /ListOfCountryNamesByCode:
+    post:
+      operationId: ListOfCountryNamesByCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfCountryNamesByCodeResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfCountryNamesByCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfCountryNamesByCode
+  /ListOfCountryNamesByName:
+    post:
+      operationId: ListOfCountryNamesByName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfCountryNamesByNameResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfCountryNamesByNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfCountryNamesByName
+  /ListOfCountryNamesGroupedByContinent:
+    post:
+      operationId: ListOfCountryNamesGroupedByContinent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfCountryNamesGroupedByContinentResult:
+                    items:
+                      nullable: true
+                      properties:
+                        Continent:
+                          properties:
+                            sCode:
+                              type: string
+                            sName:
+                              type: string
+                          required:
+                            - sCode
+                            - sName
+                          type: object
+                        CountryCodeAndNames:
+                          items:
+                            x-necromancer-unsupported: max resolution depth exceeded
+                          type: array
+                      required:
+                        - Continent
+                        - CountryCodeAndNames
+                      type: object
+                    type: array
+                required:
+                  - ListOfCountryNamesGroupedByContinentResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfCountryNamesGroupedByContinent
+  /ListOfCurrenciesByCode:
+    post:
+      operationId: ListOfCurrenciesByCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfCurrenciesByCodeResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfCurrenciesByCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfCurrenciesByCode
+  /ListOfCurrenciesByName:
+    post:
+      operationId: ListOfCurrenciesByName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfCurrenciesByNameResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfCurrenciesByNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfCurrenciesByName
+  /ListOfLanguagesByCode:
+    post:
+      operationId: ListOfLanguagesByCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfLanguagesByCodeResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfLanguagesByCodeResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfLanguagesByCode
+  /ListOfLanguagesByName:
+    post:
+      operationId: ListOfLanguagesByName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  ListOfLanguagesByNameResult:
+                    items:
+                      nullable: true
+                      properties:
+                        sISOCode:
+                          type: string
+                        sName:
+                          type: string
+                      required:
+                        - sISOCode
+                        - sName
+                      type: object
+                    type: array
+                required:
+                  - ListOfLanguagesByNameResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: ListOfLanguagesByName
+servers:
+  - url: http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso
+"
+`;
+
+exports[`golden snapshot — NumberConversion.wsdl > JSON output matches snapshot 1`] = `
+"{
+  "components": {
+    "responses": {
+      "BadGateway": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend error or fault"
+      },
+      "BadRequest": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "Bad request"
+      },
+      "GatewayTimeout": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "SOAP backend timed out"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "NumberConversion",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/NumberToDollars": {
+      "post": {
+        "operationId": "NumberToDollars",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dNum": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "dNum"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "NumberToDollarsResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "NumberToDollarsResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "NumberToDollars"
+      }
+    },
+    "/NumberToWords": {
+      "post": {
+        "operationId": "NumberToWords",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ubiNum": {
+                    "format": "int64",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ubiNum"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "NumberToWordsResult": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "NumberToWordsResult"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        },
+        "summary": "NumberToWords"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.dataaccess.com/webservicesserver/numberconversion.wso"
+    }
+  ]
+}"
+`;
+
+exports[`golden snapshot — NumberConversion.wsdl > YAML output matches snapshot 1`] = `
+"components:
+  responses:
+    BadGateway:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend error or fault
+    BadRequest:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Bad request
+    GatewayTimeout:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: SOAP backend timed out
+  schemas:
+    Error:
+      properties:
+        error:
+          properties:
+            code:
+              type: string
+            detail:
+              type: string
+            message:
+              type: string
+          required:
+            - code
+            - message
+          type: object
+      required:
+        - error
+      type: object
+info:
+  description: ""
+  title: NumberConversion
+  version: 1.0.0
+openapi: 3.1.0
+paths:
+  /NumberToDollars:
+    post:
+      operationId: NumberToDollars
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                dNum:
+                  type: number
+              required:
+                - dNum
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  NumberToDollarsResult:
+                    type: string
+                required:
+                  - NumberToDollarsResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: NumberToDollars
+  /NumberToWords:
+    post:
+      operationId: NumberToWords
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                ubiNum:
+                  format: int64
+                  type: integer
+              required:
+                - ubiNum
+              type: object
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties:
+                  NumberToWordsResult:
+                    type: string
+                required:
+                  - NumberToWordsResult
+                type: object
+          description: Success
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          $ref: "#/components/responses/BadGateway"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      summary: NumberToWords
+servers:
+  - url: https://www.dataaccess.com/webservicesserver/numberconversion.wso
+"
+`;

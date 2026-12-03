@@ -1,0 +1,337 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the project": [
+      {
+        "executionId": "6b2631fd-aed9-42db-9654-6818ed5d7af9",
+        "chatSessionId": "sess_1b15957c-0b8c-4330-9539-2402e17bb7a7",
+        "timestamp": 1795971330873
+      },
+      {
+        "executionId": "6b2631fd-aed9-42db-9654-6818ed5d7af9",
+        "chatSessionId": "sess_1b15957c-0b8c-4330-9539-2402e17bb7a7",
+        "timestamp": 1795972842678
+      }
+    ],
+    "2. Download the fixture WSDLs (CountryInfoService, Calculator, NumberConversion) into `fixtures/wsdl/`": [
+      {
+        "executionId": "03ab0413-d8b8-4b80-a81e-216cec76afaa",
+        "chatSessionId": "sess_af5ed53b-48ff-45ea-8fb1-d4e44d9711f9",
+        "timestamp": 1795972850150
+      },
+      {
+        "executionId": "03ab0413-d8b8-4b80-a81e-216cec76afaa",
+        "chatSessionId": "sess_af5ed53b-48ff-45ea-8fb1-d4e44d9711f9",
+        "timestamp": 1795973053060
+      }
+    ],
+    "3. Define the IR types and zod schemas in `src/core/ir/types.ts`": [
+      {
+        "executionId": "cf918095-d3cb-4155-aec0-757270263a06",
+        "chatSessionId": "sess_bd056a74-4d89-43d4-8d55-1b69193e11e8",
+        "timestamp": 1795973061994
+      },
+      {
+        "executionId": "cf918095-d3cb-4155-aec0-757270263a06",
+        "chatSessionId": "sess_bd056a74-4d89-43d4-8d55-1b69193e11e8",
+        "timestamp": 1795974295838
+      }
+    ],
+    "4. Implement `src/core/wsdl/parse.ts` (messages, parts, elements, named types, sequences, arrays, enums, optional, nillable, unsupported fallback)": [
+      {
+        "executionId": "59ffb580-8a7f-4e85-9d28-28bb1566c9b7",
+        "chatSessionId": "sess_722e728b-6c94-4a1f-a088-2c7545669653",
+        "timestamp": 1795974303042
+      },
+      {
+        "executionId": "59ffb580-8a7f-4e85-9d28-28bb1566c9b7",
+        "chatSessionId": "sess_722e728b-6c94-4a1f-a088-2c7545669653",
+        "timestamp": 1795974505370
+      }
+    ],
+    "5. Implement `src/core/naming.ts` + PBT #3 (tool names)": [
+      {
+        "executionId": "49fa18aa-8be0-4f8f-ac36-a7a606648c4c",
+        "chatSessionId": "sess_25d641a0-c17f-4085-b453-b35201c7b6dc",
+        "timestamp": 1795974513492
+      },
+      {
+        "executionId": "49fa18aa-8be0-4f8f-ac36-a7a606648c4c",
+        "chatSessionId": "sess_25d641a0-c17f-4085-b453-b35201c7b6dc",
+        "timestamp": 1795975069687
+      }
+    ],
+    "5b. Implement `runtime/fetch-safe.ts` (timeout, size cap, SSRF checks) with unit tests": [
+      {
+        "executionId": "83295dca-b34d-4ad6-bd4f-4954c1ee1428",
+        "chatSessionId": "sess_04558790-07ab-4568-ac4d-7191bcb58174",
+        "timestamp": 1795975077765
+      },
+      {
+        "executionId": "83295dca-b34d-4ad6-bd4f-4954c1ee1428",
+        "chatSessionId": "sess_04558790-07ab-4568-ac4d-7191bcb58174",
+        "timestamp": 1795975392883
+      }
+    ],
+    "6. Implement `codec/json-to-xml.ts` and `codec/xml-to-json.ts`": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975400404
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975409171
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975879726
+      }
+    ],
+    "7. Implement `soap/envelope.ts` (build, parse, fault detection for 1.1 and 1.2)": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975401742
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975883386
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976269249
+      }
+    ],
+    "9. Implement `runtime/soap-client.ts` and `generators/mcp-tools.ts`, `runtime/mcp-server.ts`": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975401987
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976273561
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976563918
+      }
+    ],
+    "10. Implement `bin/necromancer.ts` (stdio) and test it in Kiro via `.kiro/settings/mcp.json`": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975402159
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976567798
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976908558
+      }
+    ],
+    "11. Implement `generators/openapi.ts` + golden tests + OpenAPI validation test": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975402339
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795976912623
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795984979037
+      }
+    ],
+    "14. Implement the Apigee generator (`apigee/*`) + zip + golden tests": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975402492
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796261374474
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796263025192
+      }
+    ],
+    "12. Implement `app/api/summon`, `app/api/invoke`, `app/api/mcp` (Streamable HTTP), plus the LRU cache": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975402680
+      },
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795984983404
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796261377442
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796263026933
+      }
+    ],
+    "13. Add the `/api/mock-soap` \"Haunted Calculator\" fallback service + fixture (`fixtures/wsdl/haunted-calculator.wsdl`)": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975402877
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796263029173
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796263498624
+      }
+    ],
+    "15. Build the séance UI: input, samples, summoning state, tombstone cards, tabs, Try-it form generated from schema, reduced-motion support, mobile layout": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975403280
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796263503919
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264164710
+      }
+    ],
+    "17. Draft README (setup, architecture diagram, scope/limits, \"How Kiro was used\") and `docs/KIRO_USAGE.md`": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975403526
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264169447
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264562072
+      }
+    ],
+    "16. Deploy to Vercel; run the live tests against the deployed URL": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975403760
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264171666
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264563625
+      }
+    ],
+    "17b. Finish and polish README (add demo GIF after recording) and `docs/KIRO_USAGE.md`": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975404008
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264566196
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264681999
+      }
+    ],
+    "18. Record the demo video (under 3 min), upload it to YouTube as public": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975404300
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796264684181
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796265044433
+      }
+    ],
+    "19. Complete the Devpost submission fields; final check of the rules checklist": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975404711
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796265046575
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796265117181
+      }
+    ],
+    "20. Submit on Devpost. Publish the LinkedIn post starting with `#KiroweenHackathon26`.": [
+      {
+        "executionId": "ed448fb7-0675-44a2-b3df-96d8af581a2c",
+        "chatSessionId": "sess_acd000f7-9aec-4c30-af38-73af8dedf620",
+        "timestamp": 1795975405984
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796265121101
+      },
+      {
+        "executionId": "aa9b7efe-599a-4413-be00-c08be41c90bf",
+        "chatSessionId": "sess_22af2b02-3817-48c2-8a38-449e693788d0",
+        "timestamp": 1796265148474
+      }
+    ]
+  }
+}

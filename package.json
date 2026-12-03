@@ -1,0 +1,72 @@
+{
+  "name": "wsdl-necromancer",
+  "version": "1.0.0",
+  "description": "Raise legacy SOAP services from the dead as MCP, OpenAPI, and Apigee proxies.",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "bin": {
+    "wsdl-necromancer": "./bin/necromancer.js"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:bin": "tsc --outDir dist --module commonjs --moduleResolution node --esModuleInterop true bin/necromancer.ts",
+    "start": "next start",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:pbt": "vitest run --reporter=verbose tests/pbt",
+    "gen:fixtures": "tsx scripts/gen-fixtures.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goodlak13/wsdl-necromancer.git"
+  },
+  "keywords": [
+    "wsdl",
+    "soap",
+    "mcp",
+    "openapi",
+    "apigee"
+  ],
+  "author": "LakshmiKanth ChinnaSelvaraj",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/goodlak13/wsdl-necromancer/issues"
+  },
+  "homepage": "https://github.com/goodlak13/wsdl-necromancer#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "autoprefixer": "^10.7.1",
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "^3.10.2",
+    "lru-cache": "^11.5.4",
+    "next": "^16.4.6",
+    "openapi-schema-validator": "^12.1.3",
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Regenerate golden outputs when a WSDL fixture changes",
   "description": "When any fixture WSDL is added or edited, regenerate the golden OpenAPI, MCP tool and Apigee outputs and run the test suite.",
   "version": "1",

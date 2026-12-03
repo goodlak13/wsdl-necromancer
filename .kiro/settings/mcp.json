@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "wsdl-necromancer-country": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "bin/necromancer.ts",
+        "mcp",
+        "http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL"
+      ],
+      "env": {}
+    }
+  }
+}

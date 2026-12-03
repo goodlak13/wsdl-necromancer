@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Review generators against integration standards",
   "description": "When a generator changes, check its output against the naming, type-mapping and fault-mapping rules.",
   "version": "1",

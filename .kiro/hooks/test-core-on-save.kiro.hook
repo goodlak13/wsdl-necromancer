@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Run related tests when core logic changes",
   "description": "When a file under src/core or src/generators is saved, run its unit and property-based tests.",
   "version": "1",

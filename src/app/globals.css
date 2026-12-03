@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Séance theme — custom properties
+   ========================================================================= */
+
+:root {
+  --candle-amber: #f59e0b;
+  --candle-dark: #d97706;
+  --seance-bg: #0d0d0f;
+  --tombstone-50: #f8f7f7;
+  --tombstone-100: #e8e6e4;
+  --tombstone-200: #cbc7c3;
+  --tombstone-300: #a8a29c;
+  --tombstone-400: #857e76;
+  --tombstone-500: #6b645b;
+  --tombstone-600: #534d46;
+  --tombstone-700: #3d3833;
+  --tombstone-800: #2a2622;
+  --tombstone-900: #1a1715;
+  --mist: rgba(99, 115, 139, 0.15);
+}
+
+/* =========================================================================
+   Keyframe animations
+   ========================================================================= */
+
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+  }
+  25% {
+    opacity: 0.85;
+    transform: scaleY(0.97) scaleX(1.02);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleY(1.03) scaleX(0.98);
+  }
+  75% {
+    opacity: 0.88;
+    transform: scaleY(0.98) scaleX(1.01);
+  }
+}
+
+@keyframes flameDance {
+  0%, 100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(-1px) scaleY(1.05);
+    opacity: 0.9;
+  }
+  40% {
+    transform: translateX(1px) scaleY(0.95);
+    opacity: 0.95;
+  }
+  60% {
+    transform: translateX(-0.5px) scaleY(1.08);
+    opacity: 0.85;
+  }
+  80% {
+    transform: translateX(0.5px) scaleY(0.97);
+    opacity: 0.92;
+  }
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateX(8px) translateY(-4px);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translateX(-6px) translateY(2px);
+    opacity: 0.4;
+  }
+}
+
+/* =========================================================================
+   Utility classes
+   ========================================================================= */
+
+.animate-candle-flicker {
+  animation: candleFlicker 2.4s ease-in-out infinite;
+}
+
+.animate-flame-dance {
+  animation: flameDance 1.8s ease-in-out infinite;
+}
+
+.animate-rise-up {
+  animation: riseUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 6s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Respect prefers-reduced-motion
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candle-flicker,
+  .animate-flame-dance,
+  .animate-rise-up,
+  .animate-fade-in,
+  .animate-mist-drift {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================================
+   Base styles
+   ========================================================================= */
+
+html {
+  background-color: #0d0d0f;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0d0d0f;
+  color: #e5e1d8;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1715;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d3833;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #534d46;
+}
+
+/* Code blocks */
+pre, code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
