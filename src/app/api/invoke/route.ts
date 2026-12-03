@@ -25,11 +25,14 @@
  */
 
 import { NextResponse } from "next/server";
+import path from "path";
+import fs from "fs";
 import { parseWsdl, WsdlParseError } from "@/core/wsdl/parse";
 import { getOrParse } from "@/core/cache";
 import { FetchSafeError } from "@/runtime/fetch-safe";
 import { invoke } from "@/runtime/soap-client";
 import type { ServiceIR } from "@/core/ir/types";
+import { SAMPLE_FILES } from "@/lib/sample-files";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -67,11 +70,13 @@ export async function POST(req: Request): Promise<NextResponse> {
   const {
     wsdlUrl,
     wsdlText,
+    sample,
     operationName,
     args,
   } = body as {
     wsdlUrl?: unknown;
     wsdlText?: unknown;
+    sample?: unknown;
     operationName?: unknown;
     args?: unknown;
   };
@@ -94,6 +99,35 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (typeof wsdlText === "string" && wsdlText.trim().length > 0) {
     try {
       ir = parseWsdl(wsdlText);
+    } catch (err) {
+      if (err instanceof WsdlParseError) {
+        return errorResponse(422, "WSDL_PARSE_ERROR", err.message, err.code);
+      }
+      const msg = err instanceof Error ? err.message : String(err);
+      return errorResponse(422, "WSDL_PARSE_ERROR", msg);
+    }
+  } else if (typeof sample === "string") {
+    const filename = SAMPLE_FILES[sample.toLowerCase()];
+    if (!filename) {
+      return errorResponse(
+        400,
+        "BAD_REQUEST",
+        `Unknown sample '${sample}'. Valid values: ${Object.keys(SAMPLE_FILES).join(", ")}.`,
+      );
+    }
+    const fixturePath = path.join(process.cwd(), "fixtures", "wsdl", filename);
+    let wsdlContent: string;
+    try {
+      wsdlContent = fs.readFileSync(fixturePath, "utf-8");
+    } catch {
+      return errorResponse(
+        500,
+        "INTERNAL_ERROR",
+        `Could not read fixture file: ${filename}`,
+      );
+    }
+    try {
+      ir = parseWsdl(wsdlContent);
     } catch (err) {
       if (err instanceof WsdlParseError) {
         return errorResponse(422, "WSDL_PARSE_ERROR", err.message, err.code);
@@ -127,7 +161,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     return errorResponse(
       400,
       "BAD_REQUEST",
-      "Provide either 'wsdlUrl' or 'wsdlText'.",
+      "Provide one of: 'wsdlText' (raw text), 'wsdlUrl' (WSDL URL), or 'sample' (built-in fixture name).",
     );
   }
 

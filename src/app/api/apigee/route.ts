@@ -25,16 +25,7 @@ import { FetchSafeError } from "@/runtime/fetch-safe";
 import { toApigeeBundle, packToZip } from "@/generators/apigee/index";
 import { toKebabCase } from "@/core/naming";
 import type { ServiceIR } from "@/core/ir/types";
-
-// ---------------------------------------------------------------------------
-// Sample name → fixture file mapping
-// ---------------------------------------------------------------------------
-
-const SAMPLE_FILES: Record<string, string> = {
-  calculator: "Calculator.wsdl",
-  countryinfo: "CountryInfoService.wsdl",
-  numberconversion: "NumberConversion.wsdl",
-};
+import { SAMPLE_FILES } from "@/lib/sample-files";
 
 // ---------------------------------------------------------------------------
 // Helpers

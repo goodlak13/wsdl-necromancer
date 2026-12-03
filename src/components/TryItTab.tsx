@@ -13,6 +13,7 @@ interface TryItTabProps {
   operations: OperationIR[];
   wsdlText?: string;
   wsdlUrl?: string;
+  sample?: string;
 }
 
 type InvokeResult =
@@ -22,7 +23,7 @@ type InvokeResult =
   | { status: "fault"; data: unknown; latencyMs: number }
   | { status: "error"; message: string };
 
-export default function TryItTab({ operations, wsdlText, wsdlUrl }: TryItTabProps) {
+export default function TryItTab({ operations, wsdlText, wsdlUrl, sample }: TryItTabProps) {
   const [selectedOp, setSelectedOp] = useState<string>(operations[0]?.name ?? "");
   const [formValues, setFormValues] = useState<Record<string, unknown>>({});
   const [result, setResult] = useState<InvokeResult>({ status: "idle" });
@@ -47,6 +48,7 @@ export default function TryItTab({ operations, wsdlText, wsdlUrl }: TryItTabProp
     };
     if (wsdlText) payload.wsdlText = wsdlText;
     else if (wsdlUrl) payload.wsdlUrl = wsdlUrl;
+    else if (sample) payload.sample = sample;
 
     try {
       const res = await fetch("/api/invoke", {

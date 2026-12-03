@@ -452,6 +452,7 @@ function RisenSection({ data, source, onReset }: RisenSectionProps) {
                   operations={ops}
                   wsdlText={source.wsdlText}
                   wsdlUrl={source.wsdlUrl}
+                  sample={source.sample}
                 />
               );
             }
