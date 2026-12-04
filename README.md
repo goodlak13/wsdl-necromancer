@@ -6,7 +6,7 @@
 > Legacy SOAP services aren't dead — they're just waiting.
 
 **Live app:** https://wsdl-necromancer.vercel.app
-**Demo video:** [Watch on YouTube](https://youtu.be/PLACEHOLDER) *(link added after recording)*
+**Demo video:** [Watch on YouTube](https://youtu.be/OWU2ytJaylE)
 
 WSDL Necromancer takes any SOAP/WSDL service and raises it as:
 
